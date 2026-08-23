@@ -25,4 +25,14 @@ export const RETIRED_EXPEDITION_SLUGS = [
   "kaliningrad-soviet-exclave",
   "virunga-militarized-gorilla-trek",
   "mauritania-lost-cities-sahara",
+  // Adventure catalog seeded 2026-08-20, removed 2026-08-23.
+  "namibia-namib-crossing",
+  "tanzania-kilimanjaro-lemosho",
+  "nepal-annapurna-circuit",
+  "peru-ausangate-5000",
+  "patagonia-end-of-land",
+  "kyrgyzstan-tian-shan",
+  "lapland-arctic-66",
+  "iceland-black-highlands",
+  "morocco-toubkal-4167",
 ] as const;
