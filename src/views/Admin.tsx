@@ -572,7 +572,7 @@ const Admin = () => {
   };
 
   const updateExpeditionDate = async (dateId: string, field: string, value: any, expId: string) => {
-    const { error } = await supabase.from("expedition_dates").update({ [field]: value }).eq("id", dateId);
+    const { error } = await supabase.from("expedition_dates").update({ [field]: value } as any).eq("id", dateId);
     if (error) {
       toast.error("Failed to update: " + error.message);
       return;
@@ -617,7 +617,7 @@ const Admin = () => {
   };
 
   const updateItineraryDay = async (dayId: string, field: string, value: any, expId: string) => {
-    const { error } = await supabase.from("expedition_days_itinerary").update({ [field]: value }).eq("id", dayId);
+    const { error } = await supabase.from("expedition_days_itinerary").update({ [field]: value } as any).eq("id", dayId);
     if (error) {
       toast.error("Failed to update: " + error.message);
       return;
