@@ -11,7 +11,7 @@ import { fetchLandingPage, type LandingPageData } from "@/lib/fetch-landing-page
 // their URLs were live/indexable before that, so they get a soft redirect
 // instead of a bare 404. See RETIRED_EXPEDITION_SLUGS for the equivalent
 // on /expeditions/[slug].
-const RETIRED_LANDING_PAGE_SLUGS = ["kashmir"] as const;
+const RETIRED_LANDING_PAGE_SLUGS = ["kashmir", "mongolia", "transnistria"] as const;
 
 // Static export (GitHub Pages): pre-render one page per landing page at
 // build time. A new landing page created in /admin needs a rebuild to get

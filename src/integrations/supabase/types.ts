@@ -50,13 +50,15 @@ export type Database = {
           deposit_required: boolean
           email: string
           expedition_date_id: string | null
-          expedition_id: string
+          expedition_id: string | null
+          expedition_name_snapshot: string | null
           first_name: string
           id: string
           last_name: string
           linkedin_url: string | null
           motivation_text: string
           nationality: string
+          participants: number
           phone: string
           physical_condition: string
           status: string
@@ -72,13 +74,15 @@ export type Database = {
           deposit_required?: boolean
           email: string
           expedition_date_id?: string | null
-          expedition_id: string
+          expedition_id?: string | null
+          expedition_name_snapshot?: string | null
           first_name: string
           id?: string
           last_name: string
           linkedin_url?: string | null
           motivation_text: string
           nationality: string
+          participants?: number
           phone: string
           physical_condition: string
           status?: string
@@ -94,13 +98,15 @@ export type Database = {
           deposit_required?: boolean
           email?: string
           expedition_date_id?: string | null
-          expedition_id?: string
+          expedition_id?: string | null
+          expedition_name_snapshot?: string | null
           first_name?: string
           id?: string
           last_name?: string
           linkedin_url?: string | null
           motivation_text?: string
           nationality?: string
+          participants?: number
           phone?: string
           physical_condition?: string
           status?: string
@@ -116,13 +122,6 @@ export type Database = {
           },
           {
             foreignKeyName: "applications_expedition_id_fkey"
-            columns: ["expedition_id"]
-            isOneToOne: false
-            referencedRelation: "expeditions"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "fk_applications_expedition"
             columns: ["expedition_id"]
             isOneToOne: false
             referencedRelation: "expeditions"
@@ -300,6 +299,8 @@ export type Database = {
         Row: {
           cancellation_reason: string | null
           capacity_max: number
+          category_primary: string | null
+          category_secondary: string[]
           continent: string
           coordinates: Json | null
           country: string
@@ -310,6 +311,7 @@ export type Database = {
           duration_days: number
           end_date: string
           expedition_status: string
+          faqs: Json
           hero_image_position: string
           hero_image_url: string | null
           id: string
@@ -327,12 +329,15 @@ export type Database = {
           start_date: string
           status: string
           storytelling: string | null
+          tags: string[]
           testimonials: Json
           travelers_count: number
         }
         Insert: {
           cancellation_reason?: string | null
           capacity_max?: number
+          category_primary?: string | null
+          category_secondary?: string[]
           continent?: string
           coordinates?: Json | null
           country?: string
@@ -343,6 +348,7 @@ export type Database = {
           duration_days: number
           end_date: string
           expedition_status?: string
+          faqs?: Json
           hero_image_position?: string
           hero_image_url?: string | null
           id?: string
@@ -360,12 +366,15 @@ export type Database = {
           start_date: string
           status?: string
           storytelling?: string | null
+          tags?: string[]
           testimonials?: Json
           travelers_count?: number
         }
         Update: {
           cancellation_reason?: string | null
           capacity_max?: number
+          category_primary?: string | null
+          category_secondary?: string[]
           continent?: string
           coordinates?: Json | null
           country?: string
@@ -376,6 +385,7 @@ export type Database = {
           duration_days?: number
           end_date?: string
           expedition_status?: string
+          faqs?: Json
           hero_image_position?: string
           hero_image_url?: string | null
           id?: string
@@ -393,6 +403,7 @@ export type Database = {
           start_date?: string
           status?: string
           storytelling?: string | null
+          tags?: string[]
           testimonials?: Json
           travelers_count?: number
         }
@@ -629,7 +640,8 @@ export type Database = {
           created_at: string
           email: string
           expedition_date_id: string | null
-          expedition_id: string
+          expedition_id: string | null
+          expedition_name_snapshot: string | null
           first_name: string
           id: string
           last_name: string
@@ -640,7 +652,8 @@ export type Database = {
           created_at?: string
           email: string
           expedition_date_id?: string | null
-          expedition_id: string
+          expedition_id?: string | null
+          expedition_name_snapshot?: string | null
           first_name: string
           id?: string
           last_name: string
@@ -651,7 +664,8 @@ export type Database = {
           created_at?: string
           email?: string
           expedition_date_id?: string | null
-          expedition_id?: string
+          expedition_id?: string | null
+          expedition_name_snapshot?: string | null
           first_name?: string
           id?: string
           last_name?: string

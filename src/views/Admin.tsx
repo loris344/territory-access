@@ -12,6 +12,7 @@ import ApplicationsPanel from "@/components/admin/ApplicationsPanel";
 import WaitlistPanel from "@/components/admin/WaitlistPanel";
 import InfoRequestsPanel from "@/components/admin/InfoRequestsPanel";
 import LandingPagesPanel from "@/components/admin/LandingPagesPanel";
+import { CATEGORIES } from "@/data/categories";
 
 
 const DateRow = ({ dateRow, expId, onUpdate, onDelete, statusOptions }: {
@@ -658,7 +659,6 @@ const Admin = () => {
 
   const statusOptions = ["open", "limited", "closed", "cancelled", "postponed"];
   const intensityLevelOptions = ["Easy", "Medium", "Hard", "Extreme"];
-  const intensityTypeOptions = ["mountain", "desert", "psychological", "isolation", "polar", "jungle", "nomadic", "political", "historical", "post-conflict", "altitude"];
   const continentOptions = ["Europe", "Asia", "Africa", "Americas", "Oceania", "Middle East", "Central Asia", "Caucasus"];
 
   if (loading) {
@@ -893,18 +893,88 @@ const Admin = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="font-heading text-[10px] tracking-wider uppercase text-muted-foreground block mb-1">Theme</label>
+                      <label className="font-heading text-[10px] tracking-wider uppercase text-muted-foreground block mb-1">Category (primary)</label>
                       <select
-                        value={editData.intensity_type || ""}
-                        onChange={(e) => setEditData({ ...editData, intensity_type: e.target.value })}
+                        value={editData.category_primary || ""}
+                        onChange={(e) => {
+                          const val = e.target.value || undefined;
+                          setEditData({
+                            ...editData,
+                            category_primary: val,
+                            category_secondary: (editData.category_secondary || []).filter((k: string) => k !== val),
+                          });
+                        }}
                         className="w-full px-3 py-2 bg-background border border-border text-foreground text-sm"
                       >
-                        {intensityTypeOptions.map((s) => (
-                          <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>
+                        <option value="">Uncategorized</option>
+                        {CATEGORIES.map((c) => (
+                          <option key={c.key} value={c.key}>{c.icon} {c.label}</option>
                         ))}
                       </select>
                     </div>
-                    
+                  </div>
+                  <div>
+                    <label className="font-heading text-[10px] tracking-wider uppercase text-muted-foreground block mb-1">
+                      Category (secondary, up to 2)
+                    </label>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2">
+                      {CATEGORIES.filter((c) => c.key !== editData.category_primary).map((c) => {
+                        const secondary: string[] = editData.category_secondary || [];
+                        const selected = secondary.includes(c.key);
+                        const atLimit = secondary.length >= 2;
+                        return (
+                          <label
+                            key={c.key}
+                            className={`flex items-center gap-1.5 text-xs text-muted-foreground ${!selected && atLimit ? "opacity-40" : ""}`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              disabled={!selected && atLimit}
+                              onChange={(e) => {
+                                const next = e.target.checked
+                                  ? [...secondary, c.key]
+                                  : secondary.filter((k) => k !== c.key);
+                                setEditData({ ...editData, category_secondary: next });
+                              }}
+                              className="h-3.5 w-3.5 accent-accent"
+                            />
+                            {c.icon} {c.label}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="font-heading text-[10px] tracking-wider uppercase text-muted-foreground block mb-1">Tags</label>
+                    {editData.category_primary ? (
+                      <div className="flex flex-wrap gap-x-4 gap-y-2">
+                        {CATEGORIES
+                          .filter((c) => [editData.category_primary, ...(editData.category_secondary || [])].includes(c.key))
+                          .flatMap((c) => c.tags)
+                          .filter((tag, i, arr) => arr.indexOf(tag) === i)
+                          .map((tag) => {
+                            const tags: string[] = editData.tags || [];
+                            const selected = tags.includes(tag);
+                            return (
+                              <label key={tag} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                <input
+                                  type="checkbox"
+                                  checked={selected}
+                                  onChange={(e) => {
+                                    const next = e.target.checked ? [...tags, tag] : tags.filter((t) => t !== tag);
+                                    setEditData({ ...editData, tags: next });
+                                  }}
+                                  className="h-3.5 w-3.5 accent-accent"
+                                />
+                                {tag}
+                              </label>
+                            );
+                          })}
+                      </div>
+                    ) : (
+                      <p className="text-[10px] text-muted-foreground">Select a primary category first.</p>
+                    )}
                   </div>
                   <div>
                     <label className="font-heading text-[10px] tracking-wider uppercase text-muted-foreground block mb-1">Short Description</label>

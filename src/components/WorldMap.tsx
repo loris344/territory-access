@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useActiveExpeditions } from "@/hooks/use-expeditions";
 import type { Expedition } from "@/data/expeditions";
 import { optimizedImageUrl } from "@/lib/utils";
-import { intensityLabels } from "@/components/ExpeditionCard";
+import { getCategory } from "@/data/categories";
 import { preferEnglishLabels, limitPlaceLabels } from "@/lib/mapLabels";
 
 // Real map tiles (OpenFreeMap's dark style — MIT-licensed, no API key, no
@@ -171,7 +171,7 @@ const WorldMap = () => {
                         <span className="text-border">|</span>
                         <span>{hovered.difficulty_level}</span>
                         <span className="text-border">|</span>
-                        <span>{intensityLabels[hovered.intensity_type] || hovered.intensity_type}</span>
+                        <span>{getCategory(hovered.category_primary)?.label || "Uncategorized"}</span>
                       </div>
                       <div className="mt-2 text-[10px] text-muted-foreground font-heading tracking-wider">
                         {new Date(hovered.start_date).toLocaleDateString("en-US", { month: "short", day: "numeric" })} – {new Date(hovered.end_date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Mountain, Thermometer, Brain, Tent, Snowflake, TreePine, Compass, Landmark, Users } from "lucide-react";
+import { Compass } from "lucide-react";
 import type { Expedition } from "@/data/expeditions";
 import { optimizedImageUrl } from "@/lib/utils";
+import { getCategory } from "@/data/categories";
 
 const statusStyles: Record<string, string> = {
   open: "bg-foreground/10 text-foreground border border-foreground/20",
@@ -19,38 +20,6 @@ const statusLabels: Record<string, string> = {
   closed: "FULL",
   cancelled: "CANCELLED",
   postponed: "POSTPONED",
-};
-
-const intensityIcons: Record<string, React.ReactNode> = {
-  mountain: <Mountain className="w-3.5 h-3.5" />,
-  desert: <Thermometer className="w-3.5 h-3.5" />,
-  psychological: <Brain className="w-3.5 h-3.5" />,
-  isolation: <Tent className="w-3.5 h-3.5" />,
-  polar: <Snowflake className="w-3.5 h-3.5" />,
-  jungle: <TreePine className="w-3.5 h-3.5" />,
-  nomadic: <Compass className="w-3.5 h-3.5" />,
-  political: <Users className="w-3.5 h-3.5" />,
-  historical: <Landmark className="w-3.5 h-3.5" />,
-  "post-conflict": <Landmark className="w-3.5 h-3.5" />,
-  conflict: <TreePine className="w-3.5 h-3.5" />,
-  tribal: <Users className="w-3.5 h-3.5" />,
-  altitude: <Mountain className="w-3.5 h-3.5" />,
-};
-
-export const intensityLabels: Record<string, string> = {
-  mountain: "Mountain",
-  desert: "Desert",
-  psychological: "Psychological",
-  isolation: "Isolation",
-  polar: "Polar",
-  jungle: "Jungle",
-  nomadic: "Nomadic",
-  political: "Society",
-  historical: "Historical",
-  "post-conflict": "Resilience",
-  conflict: "Conservation",
-  tribal: "Heritage",
-  altitude: "Altitude",
 };
 
 const ExpeditionCard = ({ expedition, hidePrice = false }: { expedition: Expedition; hidePrice?: boolean }) => {
@@ -101,13 +70,23 @@ const ExpeditionCard = ({ expedition, hidePrice = false }: { expedition: Expedit
           </span>
         </div>
 
-        {/* Theme */}
+        {/* Category */}
         <div className="flex items-center mb-4">
           <div className="flex items-center gap-1.5 text-muted-foreground">
-            {intensityIcons[expedition.intensity_type] || <Compass className="w-3.5 h-3.5" />}
-            <span className="font-heading text-[10px] tracking-[0.1em] uppercase">
-              {intensityLabels[expedition.intensity_type] || expedition.intensity_type}
-            </span>
+            {(() => {
+              const category = getCategory(expedition.category_primary);
+              return category ? (
+                <>
+                  <span aria-hidden>{category.icon}</span>
+                  <span className="font-heading text-[10px] tracking-[0.1em] uppercase">{category.label}</span>
+                </>
+              ) : (
+                <>
+                  <Compass className="w-3.5 h-3.5" />
+                  <span className="font-heading text-[10px] tracking-[0.1em] uppercase">Uncategorized</span>
+                </>
+              );
+            })()}
           </div>
         </div>
 

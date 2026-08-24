@@ -1,34 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import { useActiveExpeditions } from "@/hooks/use-expeditions";
-import { useIsMobile } from "@/hooks/use-mobile";
 import ExpeditionCard from "./ExpeditionCard";
 import { NewsletterForm } from "./NewsletterForm";
-import { useMemo } from "react";
+import { CATEGORIES } from "@/data/categories";
 
-// North Korea stays where it is even though it's cancelled (kept on purpose).
-const isNorthKorea = (e: { slug?: string; name?: string }) =>
-  (e.slug ?? "").includes("north-korea") || /north korea/i.test(e.name ?? "");
-
-// On mobile, push cancelled tours to the END of each continent's swipe so the
-// row leads with bookable expeditions. Stable: same-rank items keep their order.
-const mobileRank = (e: { status?: string; slug?: string; name?: string }) =>
-  e.status === "cancelled" && !isNorthKorea(e) ? 1 : 0;
+const pillClass = (active: boolean) =>
+  `font-heading text-[10px] tracking-[0.15em] uppercase px-4 py-2 border transition-colors ${
+    active
+      ? "bg-accent text-accent-foreground border-accent"
+      : "border-border text-muted-foreground hover:border-accent/50 hover:text-foreground"
+  }`;
 
 const ExpeditionsGrid = () => {
   const { data: expeditions, isLoading } = useActiveExpeditions();
-  const isMobile = useIsMobile();
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [activeTag, setActiveTag] = useState<string | null>(null);
 
-  const groupedByContinent = useMemo(() => {
-    if (!expeditions) return {};
-    return expeditions.reduce<Record<string, typeof expeditions>>((acc, exp) => {
-      const continent = exp.continent || "Other";
-      if (!acc[continent]) acc[continent] = [];
-      acc[continent].push(exp);
-      return acc;
-    }, {});
-  }, [expeditions]);
+  const activeCategoryDef = useMemo(
+    () => CATEGORIES.find((c) => c.key === activeCategory),
+    [activeCategory],
+  );
+
+  const filtered = useMemo(() => {
+    if (!expeditions) return [];
+    return expeditions.filter((e) => {
+      if (activeCategory) {
+        const matchesCategory =
+          e.category_primary === activeCategory || (e.category_secondary || []).includes(activeCategory);
+        if (!matchesCategory) return false;
+      }
+      if (activeTag && !(e.tags || []).includes(activeTag)) return false;
+      return true;
+    });
+  }, [expeditions, activeCategory, activeTag]);
+
+  const selectCategory = (key: string | null) => {
+    setActiveCategory(key);
+    setActiveTag(null);
+  };
 
   if (isLoading) {
     return (
@@ -59,7 +71,7 @@ const ExpeditionsGrid = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-16"
+          className="mb-10"
         >
           <div className="h-px w-12 bg-accent mb-10" />
           <h2 className="heading-display text-2xl sm:text-3xl md:text-4xl">
@@ -70,40 +82,44 @@ const ExpeditionsGrid = () => {
           </p>
         </motion.div>
 
-        {isMobile ? (
-          <div className="space-y-12">
-            {Object.entries(groupedByContinent).map(([continent, exps]) => (
-              <motion.div
-                key={continent}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <h3 className="font-heading text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-4">
-                  {continent}
-                </h3>
-                <div className="h-px w-8 bg-accent/40 mb-5" />
-                {/* Native horizontal scroll = GPU/compositor-driven momentum,
-                    as fluid as a social-media card row (embla runs on the JS
-                    main thread and can't match it). scroll-snap keeps cards
-                    aligned. */}
-                <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 [-webkit-overflow-scrolling:touch] [overscroll-behavior-x:contain] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                  {[...exps].sort((a, b) => mobileRank(a) - mobileRank(b)).map((expedition) => (
-                    <div
-                      key={expedition.slug}
-                      className="snap-start shrink-0 w-[85%]"
-                    >
-                      <ExpeditionCard expedition={expedition} hidePrice />
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+        {/* Category tabs */}
+        <div className="flex flex-wrap gap-2 mb-4">
+          <button className={pillClass(activeCategory === null)} onClick={() => selectCategory(null)}>
+            All
+          </button>
+          {CATEGORIES.map((c) => (
+            <button key={c.key} className={pillClass(activeCategory === c.key)} onClick={() => selectCategory(c.key)}>
+              <span aria-hidden className="mr-1.5">{c.icon}</span>
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Subcategory tag chips, scoped to the active category */}
+        {activeCategoryDef && (
+          <div className="flex flex-wrap gap-2 mb-12">
+            <button className={pillClass(activeTag === null)} onClick={() => setActiveTag(null)}>
+              All
+            </button>
+            {activeCategoryDef.tags.map((tag) => (
+              <button key={tag} className={pillClass(activeTag === tag)} onClick={() => setActiveTag(tag)}>
+                {tag}
+              </button>
             ))}
+          </div>
+        )}
+        {!activeCategoryDef && <div className="mb-12" />}
+
+        {filtered.length === 0 ? (
+          <div className="border border-border bg-card p-8 sm:p-12 text-center">
+            <p className="body-text text-muted-foreground mb-6">
+              No expeditions in this category yet. Join the list to hear when new quests launch.
+            </p>
+            <NewsletterForm source="expeditions-grid-empty" />
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {expeditions.map((expedition, i) => (
+            {filtered.map((expedition, i) => (
               <motion.div
                 key={expedition.slug}
                 initial={{ opacity: 0, y: 30 }}

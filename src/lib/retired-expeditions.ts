@@ -35,4 +35,8 @@ export const RETIRED_EXPEDITION_SLUGS = [
   "lapland-arctic-66",
   "iceland-black-highlands",
   "morocco-toubkal-4167",
+  // Last 2 tours from the old catalog, retired 2026-08-24 when the catalog
+  // moved to the wildlife/nature category taxonomy.
+  "altai-mongolia-eagle-hunters",
+  "transnistria-soviet-ghost-state",
 ] as const;

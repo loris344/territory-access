@@ -1,0 +1,26 @@
+-- Wipe the tour catalog to restart it under the new category taxonomy
+-- (see 20260824100000). Deletes the last 2 tours (Mongolia, Transnistria —
+-- the only ones left after the two prior catalog wipes on 2026-08-20/23),
+-- per explicit request.
+--
+-- Cascades cleanly: expedition_days_itinerary, expedition_inclusions,
+-- expedition_exclusions, expedition_dates, expedition_gallery, and
+-- landing_pages are all ON DELETE CASCADE on expedition_id — Mongolia's and
+-- Transnistria's landing pages (/lp/mongolia, /lp/transnistria) go with
+-- their tours. Both slugs, and both landing-page slugs, were added to the
+-- RETIRED_*_SLUGS soft-redirect lists (src/lib/retired-expeditions.ts,
+-- app/lp/[slug]/page.tsx) so their previously-live, indexable URLs don't
+-- bare-404.
+--
+-- Client/lead data survives untouched: applications.expedition_id and
+-- waitlist.expedition_id (+ their expedition_date_id columns) are already
+-- ON DELETE SET NULL with a denormalized expedition_name_snapshot column
+-- (see 20260820150000_protect_user_data_before_tour_cleanup.sql), and
+-- tour_info_requests.expedition_id was created ON DELETE SET NULL from day
+-- one. No new FK migration needed — this reuses that existing safety net.
+--
+-- Storage cleanup (Mongolia/Transnistria's uploaded photos) is out of scope
+-- here: raw SQL can't delete storage.objects (Storage API only), so those
+-- files become harmless orphans, cleanable later via the dashboard.
+
+DELETE FROM public.expeditions;
