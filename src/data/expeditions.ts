@@ -143,11 +143,3 @@ export const expeditions: Expedition[] = [
     exclusions: defaultExclusions,
   },
 ];
-
-export function getExpeditionBySlug(slug: string): Expedition | undefined {
-  return expeditions.find((e) => e.slug === slug);
-}
-
-export function getActiveExpeditions(): Expedition[] {
-  return expeditions.filter((e) => e.status !== "closed");
-}
