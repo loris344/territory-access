@@ -219,7 +219,7 @@ const TourLandingPage = () => {
             {!!expedition.travelers_count && (
               <p className="flex items-center justify-center gap-1.5 font-heading text-xs tracking-wider uppercase text-foreground/80 mb-6">
                 <Users className="w-3.5 h-3.5 text-accent-red" />
-                {expedition.travelers_count}+ travelers have already crossed this line
+                {expedition.travelers_count}+ travelers have already joined this quest
               </p>
             )}
 
@@ -476,9 +476,9 @@ const TourLandingPage = () => {
               <div className="h-px w-16 bg-accent" />
             </div>
 
-            <h2 className="heading-display text-2xl sm:text-3xl mb-4 text-center">Where's your line?</h2>
+            <h2 className="heading-display text-2xl sm:text-3xl mb-4 text-center">Ready to join the quest?</h2>
             <p className="body-text text-muted-foreground text-sm sm:text-base max-w-xl mx-auto mb-10 text-center">
-              Each application is reviewed to make sure this expedition is a good fit for you, particularly your physical readiness for the terrain.
+              Each application is reviewed to make sure this expedition, and the quest it's built around, are the right fit for you.
             </p>
 
             <ApplicationForm

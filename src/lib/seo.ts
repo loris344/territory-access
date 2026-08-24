@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_NAME = "Ligne Rouge Tours";
 export const DEFAULT_TITLE =
-  "Ligne Rouge Tours | Immersive Expeditions to the Wildest Places on Earth";
+  "Ligne Rouge Tours | Nature Expeditions with Purpose";
 export const DEFAULT_DESCRIPTION =
-  "Immersive expeditions into the world's wildest places, designed to show you how far you can go.";
+  "Small-group nature expeditions built around a quest: follow a species, observe a rare phenomenon, understand an ecosystem. Led by naturalists, photographers, and local specialists.";
 export const SITE_URL = "https://lignerougetours.com";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v2.jpg`;
 

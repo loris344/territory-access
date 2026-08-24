@@ -98,10 +98,10 @@ const TestimonialsSection = () => {
             <div className="h-px w-12 bg-accent" />
           </div>
           <h2 className="heading-display text-2xl sm:text-3xl md:text-4xl mb-4">
-            They crossed the line.
+            What they went to discover.
           </h2>
           <p className="body-text text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
-            Real stories from those who came back different.
+            Real stories from those who went looking for something specific.
           </p>
         </motion.div>
       </div>

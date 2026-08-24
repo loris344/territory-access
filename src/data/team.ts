@@ -10,7 +10,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Loris",
     role: "Founder & Expedition Leader",
-    bio: "Passionate about off-the-beaten-path travel and pushing personal limits. Has explored over 38 countries, from remote deserts to some of the world's most extreme and isolated regions, before founding Ligne Rouge Tours.",
+    bio: "Driven by curiosity for rare natural phenomena and off-the-beaten-path expeditions. Has explored over 38 countries, from remote deserts to some of the world's most extreme and isolated regions, before founding Ligne Rouge Tours.",
     image: "/assets/founder.webp",
     email: "loris@lignerougetours.com",
   },

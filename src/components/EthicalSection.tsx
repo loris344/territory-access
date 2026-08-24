@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const EthicalSection = () => {
   const points = [
     "Every route is scouted and walked by our own team before we ever bring a group.",
-    "Guides are chosen for their years on that exact terrain, not for charisma. They make the calls that matter.",
+    "Specialists are chosen for their expertise on that exact subject, naturalist, biologist, geologist, photographer, not for charisma. They lead because they know it, not because they perform it.",
     "What you experience is real: no staged shows, no performances, no shortcuts.",
     "Local communities come first. Always, without exception.",
   ];
@@ -25,7 +25,7 @@ const EthicalSection = () => {
             How We Operate
           </h2>
           <p className="body-text text-muted-foreground text-base sm:text-lg max-w-3xl mb-10">
-            We push you to a real edge, never a reckless one. Every expedition follows the same discipline, whoever is leading it.
+            Every quest is led by someone who actually lives it, never a generalist reading from a script. The same discipline applies whoever is leading it.
           </p>
 
           <ul className="space-y-4">

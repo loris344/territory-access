@@ -15,10 +15,10 @@ const CommunitySection = () => {
         >
           <div className="h-px w-12 bg-accent mx-auto mb-8" />
           <h2 className="heading-display text-2xl sm:text-3xl md:text-4xl mb-4">
-            Stay on the line
+            Stay on the quest
           </h2>
           <p className="body-text text-muted-foreground text-sm sm:text-base max-w-xl mx-auto mb-8">
-            Expedition openings and field dispatches from the wildest corners of the planet, straight to your inbox.
+            New quests, rare phenomena, and field dispatches from our naturalists, straight to your inbox.
           </p>
 
           <NewsletterForm source="home-community" />

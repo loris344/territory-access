@@ -15,23 +15,23 @@ const PhilosophySection = () => {
           <div className="h-px w-12 bg-accent mb-10" />
 
           <h2 className="heading-display text-2xl sm:text-3xl md:text-4xl mb-10">
-            Beyond the Ordinary
+            Nature. Purpose. Exploration.
           </h2>
 
           <div className="space-y-6 body-text text-muted-foreground text-base sm:text-lg max-w-3xl">
-            <p>We don't sell vacations. We design real challenges.</p>
+            <p>We don't sell destinations. We build quests.</p>
             <p>
-              Every expedition is built around genuine immersion in the wildest landscapes
-              on Earth: deserts, jungles, glaciers, volcanoes, high altitude, deep isolation.
-              Each one draws its own line: cold, distance, effort, solitude. And asks you to
-              cross it.
+              Every expedition starts with one question: what are we going there to discover?
+              A species to follow, a phenomenon to observe, an ecosystem to understand. That
+              question is the trip, not the backdrop.
             </p>
             <p>
-              Small groups. Real terrain, real conditions, real guides. Never staged,
-              never simulated.
+              A specialist who lives the subject: naturalist, photographer, biologist,
+              geologist. A small group of six to ten people who share the same curiosity.
+              Never staged, never simulated.
             </p>
             <p className="font-heading text-[10px] tracking-[0.15em] uppercase text-accent/80 pt-2">
-              Each expedition is limited to a small number of participants, carefully selected.
+              Each expedition is limited to a small group, carefully selected around a shared curiosity.
             </p>
           </div>
         </motion.div>

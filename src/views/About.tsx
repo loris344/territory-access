@@ -10,7 +10,7 @@ import { teamMembers } from "@/data/team";
 const faqItems = [
   {
     q: "Who can apply for an expedition?",
-    a: "Anyone over 18 in good physical and mental condition. No prior expedition experience is required, but a genuine willingness to step into discomfort is non-negotiable. Every application is reviewed individually. We look for mindset, not résumés.",
+    a: "Anyone over 18 in good physical and mental condition. No prior expedition experience is required, but genuine curiosity about the subject, the species, the phenomenon, the place, is non-negotiable. Every application is reviewed individually. We look for curiosity, not résumés.",
   },
   {
     q: "Are these destinations safe?",
@@ -46,22 +46,23 @@ const About = () => {
             <div className="h-px w-12 bg-accent mb-10" />
             <h1 className="heading-display text-2xl sm:text-3xl md:text-4xl mb-8">Who We Are</h1>
             <p className="body-text text-muted-foreground text-base sm:text-lg leading-relaxed mb-6">
-              Ligne Rouge Tours is not a travel agency. We're an expedition company built around one question:
-              how far are you capable of going?
+              Ligne Rouge Tours is not a travel agency. We're a nature expedition company built around one question:
+              what are we going there to discover?
             </p>
             <p className="body-text text-muted-foreground text-base sm:text-lg leading-relaxed mb-6">
-              Every expedition takes you into the wildest, most demanding landscapes on Earth: deserts, glaciers,
-              jungles, high altitude, deep isolation. And draws a line for you to cross: cold, distance, effort,
-              solitude. You don't need to be an expert. You need to be ready to find out what you're made of.
+              Every expedition is built around a quest: follow a species, observe a rare phenomenon, explore an
+              exceptional environment, understand an ecosystem. You don't need to be an expert. You need genuine
+              curiosity for the subject at hand.
             </p>
             <p className="body-text text-muted-foreground text-base sm:text-lg leading-relaxed mb-6">
-              We design each expedition as a genuine immersion: thoughtfully planned, intense, and built to challenge
-              you in the best way. Our clients aren't tourists collecting destinations. They're people who want to
-              feel something real, push past what they thought they could do, and come back changed.
+              We design each expedition around a specialist who lives the subject, a naturalist, photographer,
+              biologist, or geologist, and a small group of six to ten people who share the same curiosity. Our
+              clients aren't tourists collecting destinations. They're people who want to understand something
+              specific, and often take part in it themselves.
             </p>
             <p className="body-text text-muted-foreground text-base sm:text-lg leading-relaxed">
-              Every expedition is built around trusted local guides, careful safety planning, and a belief that
-              real experience beats passive observation. We do not sell vacations. We offer a line worth crossing.
+              Every expedition is built around trusted specialists, careful planning, and a belief that real
+              participation beats passive observation. We do not sell destinations. We build quests worth joining.
             </p>
           </motion.div>
         </div>

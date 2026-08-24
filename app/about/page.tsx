@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Who We Are",
   description:
-    "Meet the Ligne Rouge Tours team. We design immersive expeditions into the wildest, most demanding landscapes on Earth, built to show you how far you can go.",
+    "Meet the Ligne Rouge Tours team. We design small-group nature expeditions built around a quest, led by naturalists, photographers, and local specialists.",
   path: "/about",
 });
 

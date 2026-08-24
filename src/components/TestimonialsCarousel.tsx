@@ -38,7 +38,7 @@ const TestimonialsCarousel = ({ testimonials }: { testimonials: Testimonial[] })
     <section className="py-16 sm:py-24 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12">
         <div className="h-px w-12 bg-accent mb-10" />
-        <h2 className="heading-display text-xl sm:text-2xl mb-3">They crossed the line.</h2>
+        <h2 className="heading-display text-xl sm:text-2xl mb-3">What they went to discover.</h2>
         <p className="body-text text-sm text-muted-foreground max-w-2xl">
           Real stories from an expedition like this one.
         </p>

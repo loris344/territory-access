@@ -11,7 +11,7 @@ import {
 const faqItems = [
   {
     q: "Who can apply for an expedition?",
-    a: "Anyone over 18 in good physical and mental condition. No prior expedition experience is required, but a genuine willingness to step into discomfort is non-negotiable. Every application is reviewed individually. We look for mindset, not résumés.",
+    a: "Anyone over 18 in good physical and mental condition. No prior expedition experience is required, but genuine curiosity about the subject, the species, the phenomenon, the place, is non-negotiable. Every application is reviewed individually. We look for curiosity, not résumés.",
   },
   {
     q: "Are these destinations safe?",

@@ -46,7 +46,7 @@ const organizationJsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.png`,
-  description: "We design immersive expeditions into the world's wildest places, built to show you how far you can go.",
+  description: "We design small-group nature expeditions built around a quest, led by naturalists, photographers, and local specialists who live the terrain.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "7 rue des Archives",

@@ -83,7 +83,7 @@ const TourPhotosSection = () => {
     <section className="py-16 sm:py-24 border-b border-border bg-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12">
         <div className="h-px w-12 bg-accent mb-10" />
-        <h2 className="heading-display text-xl sm:text-2xl mb-3">Every Line on the Map</h2>
+        <h2 className="heading-display text-xl sm:text-2xl mb-3">Every Quest on the Map</h2>
         <p className="body-text text-sm text-muted-foreground max-w-2xl">
           A glimpse of the places behind the pins, shot on expedition.
         </p>
