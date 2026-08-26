@@ -293,9 +293,6 @@ const ExpeditionDetail = () => {
         <div className="absolute bottom-0 left-0 right-0 h-10 sm:h-32 bg-gradient-to-t from-background to-transparent" />
       </section>
 
-      {/* Gallery auto-scroll carousel */}
-      {galleryImages.length > 0 && <GalleryCarousel images={galleryImages} />}
-
       {/* Cancellation / Postponed notice */}
       {(expedition.status === "cancelled" || expedition.status === "postponed") && (
         <div className="border-b border-border">
@@ -328,6 +325,9 @@ const ExpeditionDetail = () => {
           </p>
         </div>
       </section>
+
+      {/* Gallery auto-scroll carousel */}
+      {galleryImages.length > 0 && <GalleryCarousel images={galleryImages} />}
 
       {/* Storytelling */}
       {expedition.storytelling && (
